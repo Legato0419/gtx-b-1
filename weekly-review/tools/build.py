@@ -187,6 +187,13 @@ def build_docx(d, out):
     add_row(t, ["검토 구간", d["scope"], "작성일", d["date"]], fills=[O200, None, O200, None], bold=[1, 0, 1, 0], align=["c", None, "c", None])
     add_row(t, ["작성", "(주)범양이엔씨 인프라사업부", "검토 건수", f"{len(d['cases'])}건"], fills=[O200, None, O200, None], bold=[1, 0, 1, 0], align=["c", None, "c", None])
 
+    if d.get("sites"):
+        para(doc, "검토 대상 현장", size=11, bold=True, before=10, after=4, keep=True)
+        t = table(doc, [40, 62, 74])
+        add_row(t, ["현장", "검토 대상", "비고"], fills=[G200] * 3, bold=[1] * 3, align=["c"] * 3)
+        for x in d["sites"]:
+            add_row(t, [x["name"], x["scope"], x["note"]], fills=[O200, None, None], bold=[1, 0, 0], align=["c", None, None])
+
     heading(doc, "1. 이번 주 요약")
     t = table(doc, [W])
     row = t.add_row()
@@ -272,6 +279,7 @@ table{width:100%;border-collapse:collapse;border-top:1px solid var(--g4);border-
 th,td{padding:8px 12px;border-bottom:1px solid var(--g2);text-align:left;vertical-align:middle}
 thead th{background:var(--g2);font-weight:700;text-align:center;white-space:nowrap}
 tbody th{background:var(--o2);font-weight:700;text-align:center;white-space:nowrap;width:104px}
+.info+h3{margin-top:22px}
 .info td{width:36%}
 .sum{margin:0;padding:16px 20px 16px 36px;background:var(--o1)}
 .sum li{margin:4px 0}
@@ -306,8 +314,8 @@ def build_html(d, out):
     a(f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GTX-B 1공구 {TITLE}</title>
-<meta name="claude:search" content="GTX-B 1공구 수직구, 본선터널, 정거장터널의 공기단축과 원가절감 사례를 매주 정리하는 검토 보고서입니다. 이번 주 요약, 검토 우선순위 표, 구간별 사례 표, 현장 확인 사항을 차례로 읽습니다. 흰 바탕에 오렌지 제목과 표로 된 인쇄물형 페이지입니다. 주간 기술 검토, VE 사례집.">
+<title>{TITLE}</title>
+<meta name="claude:search" content="철도 터널 현장의 수직구, 본선터널, 정거장터널에 대한 공기단축과 원가절감 사례를 매주 정리하는 검토 보고서입니다. 이번 주 요약, 검토 우선순위 표, 구간별 사례 표, 현장 확인 사항을 차례로 읽습니다. 흰 바탕에 오렌지 제목과 표로 된 인쇄물형 페이지입니다. 주간 기술 검토, VE 사례집.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Barlow:wght@400;700&display=swap">
 <style>{CSS}</style></head><body><div class="page">
 <div class="run">Best Solution &amp; Best Partner: <b>PUMYANG E&amp;C</b></div>
@@ -317,8 +325,13 @@ def build_html(d, out):
 <div class="wrap"><table class="info"><tbody>
 <tr><th>검토 구간</th><td>{e(d['scope'])}</td><th>작성일</th><td>{e(d['date'])}</td></tr>
 <tr><th>작성</th><td>(주)범양이엔씨 인프라사업부</td><th>검토 건수</th><td>{len(d['cases'])}건</td></tr>
-</tbody></table></div>
-<h2>1. 이번 주 요약</h2><ul class="sum">""")
+</tbody></table></div>""")
+    if d.get("sites"):
+        a('<h3>검토 대상 현장</h3><div class="wrap"><table><thead><tr><th>현장</th><th>검토 대상</th><th>비고</th></tr></thead><tbody>')
+        for x in d["sites"]:
+            a(f'<tr><th>{e(x["name"])}</th><td>{e(x["scope"])}</td><td>{e(x["note"])}</td></tr>')
+        a("</tbody></table></div>")
+    a("""<h2>1. 이번 주 요약</h2><ul class="sum">""")
     for s in d["summary"]:
         a(f"<li>{e(s)}</li>")
     a("""</ul><h2>2. 검토 우선순위</h2><div class="wrap"><table><thead><tr>
