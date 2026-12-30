@@ -220,7 +220,7 @@ def build_docx(d, out):
         add_row(t, [str(r["rank"]), f"{r['title']}\n({r['ids']})", r["zone"], r["schedule"], r["cost"], r["ease"], r["action"]],
                 fills=[O300 if top else O200, O100 if top else None, None, lv(r["schedule"]), lv(r["cost"]), lv(r["ease"]), None],
                 bold=[1, top, 0, 0, 0, 0, 0], align=["c", None, "c", "c", "c", "c", None], size=9)
-    para(doc, "상, 중, 하는 현장 실측 자료 없이 내린 일반 판단입니다. 진한 음영은 당사가 자체 착수할 수 있는 상위 과제와 '상' 등급입니다.",
+    para(doc, "순위와 상, 중, 하는 현장 실측 자료 없이 매긴 잠정 등급입니다. 진한 음영은 상위 2개 과제와 '상' 등급입니다.",
          size=8, color=RGBColor(0x63, 0x64, 0x66), before=3)
 
     heading(doc, "3. 구간별 사례")
@@ -232,7 +232,7 @@ def build_docx(d, out):
         for c in cs:
             t = table(doc, [26, 150])
             row = add_row(t, [c["id"], c["title"]], fills=[O300, O300], bold=[1, 1], align=["c", None], size=10)
-            for k, v, fill in (("출처", c["source"], None), ("내용", c["what"], None),
+            for k, v, fill in (("출처", "\n".join([c["source"]] + [r[0] for r in c.get("refs", [])]), None), ("내용", c["what"], None),
                                ("효과", c["effect"], O100), ("적용 검토", c["apply"], None),
                                ("확인 수준", c["level"], None)):
                 add_row(t, [k, v], fills=[O200, fill], bold=[1, k == "효과" and 0], align=["c", None])
@@ -256,6 +256,8 @@ def build_docx(d, out):
     para(doc, d["method"])
     para(doc, "출처 링크", bold=True, before=6, after=2)
     for c in d["cases"]:
+        for label, url in c.get("refs", []):
+            para(doc, f"{c['id']}  {label}  {url}", size=8, after=1)
         if c["url"]:
             para(doc, f"{c['id']}  {c['source']}  {c['url']}", size=8, after=1)
     doc.save(out)
@@ -340,7 +342,7 @@ def build_html(d, out):
         lv = lambda v: f'<td class="c{" hi" if v == "상" else ""}">{e(v)}</td>'
         a(f'<tr class="{"top" if r["rank"] <= 2 else ""}"><th>{r["rank"]}</th><td>{e(r["title"])}<span class="ids">{e(r["ids"])}</span></td>'
           f'<td class="c">{e(r["zone"])}</td>{lv(r["schedule"])}{lv(r["cost"])}{lv(r["ease"])}<td>{e(r["action"])}</td></tr>')
-    a("""</tbody></table></div><p class="note">상, 중, 하는 현장 실측 자료 없이 내린 일반 판단입니다. 진한 음영은 당사가 자체 착수할 수 있는 상위 과제와 '상' 등급입니다.</p>
+    a("""</tbody></table></div><p class="note">순위와 상, 중, 하는 현장 실측 자료 없이 매긴 잠정 등급입니다. 진한 음영은 상위 2개 과제와 '상' 등급입니다.</p>
 <h2>3. 구간별 사례</h2><nav>""")
     for i, z in enumerate(ZONES):
         k = sum(1 for c in d["cases"] if c["zone"] == z)
@@ -354,6 +356,8 @@ def build_html(d, out):
         a(f'<h3 id="zone-{i}">{z} ({len(cs)}건)</h3>')
         for c in cs:
             src = f'<a href="{e(c["url"])}">{e(c["source"])}</a>' if c["url"] else e(c["source"])
+            for label, url in c.get("refs", []):
+                src += f'<br><a href="{e(url)}">{e(label)}</a>'
             a(f'<table class="case"><caption><span>{e(c["id"])}</span>{e(c["title"])}</caption><tbody>'
               f'<tr><th>출처</th><td>{src}</td></tr><tr><th>내용</th><td>{e(c["what"])}</td></tr>'
               f'<tr class="eff"><th>효과</th><td>{e(c["effect"])}</td></tr><tr><th>적용 검토</th><td>{e(c["apply"])}</td></tr>'
