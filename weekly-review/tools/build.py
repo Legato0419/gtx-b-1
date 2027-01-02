@@ -289,6 +289,7 @@ tbody th{background:var(--o2);font-weight:700;text-align:center;white-space:nowr
 .hi{background:var(--o3);font-weight:700}
 .top th{background:var(--o3)}.top td:nth-child(2){background:var(--o1);font-weight:700}
 .ids{display:block;color:var(--g7);font-size:12.5px;font-weight:400}
+td:has(.ids){min-width:150px}td:has(.ids)~td:last-child{min-width:240px}
 .note{margin:8px 0 0;color:var(--g7);font-size:13px}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
 nav a{padding:5px 12px;border:1px solid var(--g4);color:var(--ink);text-decoration:none;font-size:13.5px}
