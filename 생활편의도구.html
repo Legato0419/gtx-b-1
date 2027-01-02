@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생활 편의 도구</title>
+<style>
+:root{
+  --orange-500:#f5821f;--orange-300:#fcbc86;--orange-200:#fed5b2;--orange-100:#ffebd9;
+  --ink:#231f20;--gray-700:#636466;--gray-400:#a7a9ac;--gray-300:#c0c2c4;--gray-200:#d7d9da;--white:#fff;
+  --kr:"KoPubDotum","KoPub Dotum","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --din:"DIN","DIN Pro","Barlow","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;background:var(--white);color:var(--ink);font-family:var(--kr);font-weight:300;font-size:15px;line-height:1.55}
+header{padding:18px 24px 0}
+.rh{font-family:var(--din);font-size:13px;color:var(--ink)}
+.rh b{font-weight:700}
+.rule{border:0;border-top:2px solid var(--orange-500);margin:8px 0 0}
+h1{font-size:34px;font-weight:500;color:var(--orange-500);margin:14px 0 2px;line-height:1.2}
+.sub{color:var(--gray-700);margin:0 0 14px}
+nav{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--gray-400);padding:0 24px}
+nav button{font:inherit;font-weight:500;background:var(--white);color:var(--ink);border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer}
+nav button:hover{background:var(--orange-100)}
+nav button.on{background:var(--orange-200);border-bottom-color:var(--orange-500);font-weight:700}
+main{padding:20px 24px 40px;max-width:900px}
+section{display:none}section.on{display:block}
+h2{font-size:24px;font-weight:500;color:var(--orange-500);margin:0 0 4px}
+.desc{color:var(--gray-700);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px;margin-bottom:14px}
+label{display:block;font-weight:500;font-size:14px;margin-bottom:4px}
+input,select{width:100%;font:inherit;font-weight:400;color:var(--ink);padding:9px 10px;border:1px solid var(--gray-400);background:var(--white)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.btn{font:inherit;font-weight:700;padding:9px 16px;border:1px solid var(--ink);background:var(--orange-300);color:var(--ink);cursor:pointer}
+.btn.ghost{background:var(--white)}
+.btn:hover{background:var(--orange-200)}
+table{width:100%;border-collapse:collapse;border-top:1px solid var(--gray-400);margin-top:6px}
+caption{caption-side:top;text-align:left;background:var(--orange-300);font-weight:500;padding:6px 10px;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--gray-200);text-align:center}
+th{background:var(--gray-200);font-weight:500}
+td:first-child{background:var(--orange-100);font-weight:500}
+tr.total td{background:var(--orange-200);font-weight:700;font-size:17px}
+.result{background:var(--orange-200);border:1px solid var(--orange-500);padding:14px 16px;font-weight:700;font-size:20px;margin-top:6px;word-break:keep-all}
+.result small{display:block;font-size:14px;font-weight:300;margin-top:4px}
+.note{font-size:13px;color:var(--gray-700);margin-top:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.todo{list-style:none;padding:0;margin:12px 0 0}
+.todo li{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid var(--gray-200)}
+.todo li input{width:auto}
+.todo li span{flex:1}
+.todo li.done span{text-decoration:line-through;color:var(--gray-700)}
+.todo li button{font:inherit;border:1px solid var(--gray-400);background:var(--white);cursor:pointer;padding:2px 8px}
+.clock{font-family:var(--din);font-weight:700;font-size:56px;letter-spacing:2px;margin:10px 0}
+footer{padding:12px 24px;border-top:2px solid var(--orange-500);font-size:13px;color:var(--gray-700);display:flex;justify-content:space-between}
+@media (max-width:600px){h1{font-size:26px}nav{padding:0 8px;overflow-x:auto;flex-wrap:nowrap}nav button{white-space:nowrap}main{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="rh">Best Solution &amp; Best Partner: <b>PUMYANG E&amp;C</b></div>
+  <hr class="rule">
+  <h1>생활 편의 도구</h1>
+  <p class="sub">업무와 일상에서 자주 쓰는 계산을 한 화면에 모았습니다. 인터넷 없이도 작동합니다.</p>
+</header>
+
+<nav id="tabs"></nav>
+
+<main>
+<!-- 1. 날짜 계산 -->
+<section id="t-date" data-name="날짜·D-day">
+  <h2>날짜 · D-day 계산</h2>
+  <p class="desc">두 날짜 사이의 일수, 평일 수, D-day를 계산합니다.</p>
+  <div class="grid">
+    <div><label for="d1">시작일</label><input type="date" id="d1"></div>
+    <div><label for="d2">종료일 (목표일)</label><input type="date" id="d2"></div>
+  </div>
+  <table id="dateTbl"><caption>계산 결과</caption><tbody></tbody></table>
+  <p class="note">평일 수는 토·일요일만 뺀 값입니다. 공휴일은 반영하지 않습니다.</p>
+</section>
+
+<!-- 2. 부가세 -->
+<section id="t-vat" data-name="부가세">
+  <h2>부가세 계산</h2>
+  <p class="desc">공급가액과 합계금액을 서로 환산합니다 (부가세 10%).</p>
+  <div class="grid">
+    <div><label for="vatAmt">금액 (원)</label><input id="vatAmt" class="num" inputmode="numeric" placeholder="예: 1,000,000"></div>
+    <div><label for="vatMode">입력한 금액은</label>
+      <select id="vatMode"><option value="supply">공급가액 (부가세 별도)</option><option value="total">합계금액 (부가세 포함)</option></select></div>
+  </div>
+  <table id="vatTbl"><caption>계산 결과</caption><tbody></tbody></table>
+  <p class="note">합계금액에서 역산할 때 부가세는 원 단위 미만을 버립니다.</p>
+</section>
+
+<!-- 3. 금액 한글 -->
+<section id="t-won" data-name="금액 한글표기">
+  <h2>금액 한글 · 한자 표기</h2>
+  <p class="desc">계약서, 견적서, 영수증에 쓰는 금액 표기를 만듭니다.</p>
+  <div class="grid"><div><label for="wonAmt">금액 (원)</label><input id="wonAmt" class="num" inputmode="numeric" placeholder="예: 123,456,789"></div></div>
+  <div class="result" id="wonKr">금액을 입력하세요<small>&nbsp;</small></div>
+  <div class="result" id="wonHj" style="margin-top:10px">&nbsp;<small>&nbsp;</small></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn" data-copy="wonKr">한글 표기 복사</button>
+    <button class="btn ghost" data-copy="wonHj">한자 표기 복사</button>
+  </div>
+</section>
+
+<!-- 4. 단위 환산 -->
+<section id="t-unit" data-name="단위 환산">
+  <h2>단위 환산</h2>
+  <p class="desc">면적, 길이, 무게, 부피 단위를 바꿉니다.</p>
+  <div class="grid">
+    <div><label for="uCat">종류</label><select id="uCat"></select></div>
+    <div><label for="uVal">값</label><input id="uVal" type="number" value="1" step="any"></div>
+    <div><label for="uFrom">입력 단위</label><select id="uFrom"></select></div>
+  </div>
+  <table id="unitTbl"><caption>환산 결과</caption><thead><tr><th>단위</th><th>값</th></tr></thead><tbody></tbody></table>
+  <p class="note">1평 = 400/121 m² (약 3.3058 m²) 기준입니다.</p>
+</section>
+
+<!-- 5. 퇴직금 -->
+<section id="t-sev" data-name="퇴직금">
+  <h2>퇴직금 간이 계산</h2>
+  <p class="desc">근로자퇴직급여 보장법 기준: 1일 평균임금 × 30일 × (재직일수 ÷ 365)</p>
+  <div class="grid">
+    <div><label for="sIn">입사일</label><input type="date" id="sIn"></div>
+    <div><label for="sOut">퇴직일 (마지막 근무 다음 날)</label><input type="date" id="sOut"></div>
+    <div><label for="sPay">퇴직 전 3개월 임금 총액 (원)</label><input id="sPay" class="num" inputmode="numeric" placeholder="세전 기준"></div>
+    <div><label for="sBonus">연간 상여금 총액 (원)</label><input id="sBonus" class="num" inputmode="numeric" value="0"></div>
+    <div><label for="sLeave">연차수당 (원)</label><input id="sLeave" class="num" inputmode="numeric" value="0"></div>
+  </div>
+  <table id="sevTbl"><caption>계산 결과</caption><tbody></tbody></table>
+  <p class="note">상여금과 연차수당은 3/12만 반영했습니다. 평균임금이 통상임금보다 낮으면 통상임금으로 계산해야 하며, 세금(퇴직소득세)은 빼지 않은 금액입니다. 참고용이며 정확한 금액은 고용노동부 계산기나 노무사에게 확인하세요.</p>
+</section>
+
+<!-- 6. 연차 -->
+<section id="t-leave" data-name="연차">
+  <h2>연차 유급휴가 계산</h2>
+  <p class="desc">근로기준법 제60조 기준으로 발생 연차를 계산합니다 (입사일 기준).</p>
+  <div class="grid">
+    <div><label for="lIn">입사일</label><input type="date" id="lIn"></div>
+    <div><label for="lBase">기준일</label><input type="date" id="lBase"></div>
+  </div>
+  <table id="leaveTbl"><caption>계산 결과</caption><tbody></tbody></table>
+  <p class="note">1년 미만: 1개월 개근마다 1일 (최대 11일). 1년 이상: 15일, 3년차부터 2년마다 1일 가산 (최대 25일). 출근율 80% 이상을 전제로 합니다.</p>
+</section>
+
+<!-- 7. 더치페이 -->
+<section id="t-split" data-name="더치페이">
+  <h2>더치페이</h2>
+  <p class="desc">총액을 인원수로 나누고, 끝자리를 정리합니다.</p>
+  <div class="grid">
+    <div><label for="pTot">총액 (원)</label><input id="pTot" class="num" inputmode="numeric"></div>
+    <div><label for="pN">인원</label><input id="pN" type="number" min="1" value="2"></div>
+    <div><label for="pUnit">끝자리 올림 단위</label><select id="pUnit"><option value="1">1원</option><option value="10">10원</option><option value="100" selected>100원</option><option value="1000">1,000원</option></select></div>
+  </div>
+  <div class="result" id="pRes">총액을 입력하세요<small>&nbsp;</small></div>
+</section>
+
+<!-- 8. 할 일 -->
+<section id="t-todo" data-name="할 일 메모">
+  <h2>할 일 메모</h2>
+  <p class="desc">이 브라우저에 저장됩니다. 다른 기기와는 공유되지 않습니다.</p>
+  <div class="row"><input id="tdIn" placeholder="할 일을 입력하고 Enter" style="flex:1;min-width:200px"><button class="btn" id="tdAdd">추가</button><button class="btn ghost" id="tdClr">완료 항목 지우기</button></div>
+  <ul class="todo" id="tdList"></ul>
+</section>
+
+<!-- 9. 타이머 -->
+<section id="t-timer" data-name="타이머">
+  <h2>타이머 · 스톱워치</h2>
+  <p class="desc">분을 넣으면 타이머, 0이면 스톱워치로 작동합니다. 끝나면 소리와 화면으로 알립니다.</p>
+  <div class="grid"><div><label for="tmMin">분</label><input id="tmMin" type="number" min="0" value="5"></div></div>
+  <div class="clock" id="tmView">05:00</div>
+  <div class="row"><button class="btn" id="tmStart">시작</button><button class="btn ghost" id="tmPause">일시정지</button><button class="btn ghost" id="tmReset">초기화</button></div>
+</section>
+</main>
+
+<footer><span>Company Tools</span><span>(주)범양이엔씨</span></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const num=v=>Number(String(v).replace(/[^0-9]/g,''))||0;
+const DAY=86400000;
+const toD=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const diffDays=(a,b)=>Math.round((b-a)/DAY);
+const rows=(tbl,arr)=>{$(tbl).querySelector('tbody').innerHTML=arr.map(r=>`<tr class="${r[2]||''}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')};
+
+/* 탭 */
+const secs=[...document.querySelectorAll('section')];
+const nav=$('tabs');
+secs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.name;b.onclick=()=>show(i);nav.appendChild(b)});
+function show(i){secs.forEach((s,j)=>s.classList.toggle('on',i===j));[...nav.children].forEach((b,j)=>b.classList.toggle('on',i===j));localStorage.setItem('tool-tab',i)}
+show(Number(localStorage.getItem('tool-tab'))||0);
+
+/* 숫자 입력 콤마 */
+document.querySelectorAll('input.num').forEach(el=>el.addEventListener('input',()=>{const n=num(el.value);el.value=n?n.toLocaleString('ko-KR'):''}));
+
+const today=new Date();today.setHours(0,0,0,0);
+
+/* 1. 날짜 */
+$('d1').value=iso(today);$('d2').value=iso(new Date(today.getFullYear(),11,31));
+function calcDate(){
+  const a=toD($('d1').value),b=toD($('d2').value);if(!a||!b)return;
+  const d=diffDays(a,b),abs=Math.abs(d);
+  let wd=0;const s=d>=0?a:b;for(let i=0;i<=abs;i++){const x=new Date(s.getFullYear(),s.getMonth(),s.getDate()+i).getDay();if(x&&x!==6)wd++}
+  const dd=diffDays(today,b);
+  const w=['일','월','화','수','목','금','토'];
+  rows('dateTbl',[
+    ['경과 일수 (시작일 제외)',fmt(abs)+'일'],
+    ['기간 일수 (양일 포함)',fmt(abs+1)+'일','total'],
+    ['주 · 일',Math.floor((abs+1)/7)+'주 '+((abs+1)%7)+'일'],
+    ['평일 수 (양일 포함)',fmt(wd)+'일'],
+    ['종료일 요일',w[b.getDay()]+'요일'],
+    ['오늘 기준 D-day',dd===0?'D-Day':dd>0?'D-'+dd:'D+'+(-dd),'total']
+  ]);
+}
+['d1','d2'].forEach(i=>$(i).addEventListener('input',calcDate));calcDate();
+
+/* 2. 부가세 */
+function calcVat(){
+  const v=num($('vatAmt').value);let s,t,x;
+  if($('vatMode').value==='supply'){s=v;x=Math.floor(v*0.1);t=s+x}else{t=v;s=Math.ceil(v/1.1);x=t-s}
+  rows('vatTbl',[['공급가액',fmt(s)+'원'],['부가세 (10%)',fmt(x)+'원'],['합계금액',fmt(t)+'원','total']]);
+}
+['vatAmt','vatMode'].forEach(i=>$(i).addEventListener('input',calcVat));calcVat();
+
+/* 3. 금액 한글 */
+function toKor(n,hanja){
+  if(n===0)return hanja?'零':'영';
+  const dg=hanja?['','壹','貳','參','肆','伍','陸','柒','捌','玖']:['','일','이','삼','사','오','육','칠','팔','구'];
+  const sm=hanja?['','拾','佰','仟']:['','십','백','천'];
+  const bg=hanja?['','萬','億','兆','京']:['','만','억','조','경'];
+  let out='',k=0;
+  while(n>0){const c=n%10000;if(c){let s='';const ds=String(c).padStart(4,'0');for(let i=0;i<4;i++){const d=+ds[i];if(d)s+=dg[d]+sm[3-i]}out=s+bg[k]+out}n=Math.floor(n/10000);k++}
+  return out;
+}
+function calcWon(){
+  const n=num($('wonAmt').value);
+  if(!n){$('wonKr').innerHTML='금액을 입력하세요<small>&nbsp;</small>';$('wonHj').innerHTML='&nbsp;<small>&nbsp;</small>';return}
+  if(n>=1e20){$('wonKr').innerHTML='금액이 너무 큽니다<small>&nbsp;</small>';return}
+  $('wonKr').innerHTML=`<span>일금 ${toKor(n)}원정</span><small>(₩${fmt(n)})</small>`;
+  $('wonHj').innerHTML=`<span>一金 ${toKor(n,true)}원整</span><small>(₩${fmt(n)}) · 위조 방지용 갖은자</small>`;
+}
+$('wonAmt').addEventListener('input',calcWon);
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{
+  const el=$(b.dataset.copy),sp=el.querySelector('span');if(!sp)return;
+  const t=sp.textContent+' '+el.querySelector('small').textContent.split(' · ')[0];
+  navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='복사됨';setTimeout(()=>b.textContent=o,1200)});
+});
+
+/* 4. 단위 */
+const U={
+  '면적':{'m²':1,'평':400/121,'ha':10000,'km²':1e6,'ft²':0.09290304,'에이커':4046.8564224},
+  '길이':{'mm':0.001,'cm':0.01,'m':1,'km':1000,'in':0.0254,'ft':0.3048,'yd':0.9144,'mile':1609.344,'자(尺)':10/33},
+  '무게':{'g':0.001,'kg':1,'ton':1000,'근(600g)':0.6,'lb':0.45359237,'oz':0.028349523125},
+  '부피':{'L':0.001,'m³ (루베)':1,'mL':1e-6,'gal (US)':0.003785411784,'ft³':0.028316846592,'말(斗)':0.018039}
+};
+Object.keys(U).forEach(k=>$('uCat').add(new Option(k,k)));
+function fillUnits(){const c=U[$('uCat').value];$('uFrom').innerHTML='';Object.keys(c).forEach(k=>$('uFrom').add(new Option(k,k)));if(c['m²'])$('uFrom').value='평';calcUnit()}
+function calcUnit(){
+  const c=U[$('uCat').value],v=parseFloat($('uVal').value)||0,base=v*c[$('uFrom').value];
+  $('unitTbl').querySelector('tbody').innerHTML=Object.entries(c).map(([k,f])=>{
+    const r=base/f;const s=Math.abs(r)>=1e-4||r===0?r.toLocaleString('ko-KR',{maximumFractionDigits:4}):r.toExponential(4);
+    return `<tr class="${k===$('uFrom').value?'total':''}"><td>${k}</td><td>${s}</td></tr>`}).join('');
+}
+$('uCat').addEventListener('input',fillUnits);['uVal','uFrom'].forEach(i=>$(i).addEventListener('input',calcUnit));fillUnits();
+
+/* 5. 퇴직금 */
+function calcSev(){
+  const a=toD($('sIn').value),b=toD($('sOut').value);
+  if(!a||!b||b<=a){rows('sevTbl',[['안내','입사일과 퇴직일을 입력하세요']]);return}
+  const work=diffDays(a,b);
+  const p3=new Date(b.getFullYear(),b.getMonth()-3,b.getDate());const d3=diffDays(p3,b);
+  const wage=num($('sPay').value)+num($('sBonus').value)*3/12+num($('sLeave').value)*3/12;
+  const avg=wage/d3;const sev=avg*30*work/365;
+  const y=Math.floor(work/365),dleft=work%365;
+  const out=[['재직일수',fmt(work)+'일 (약 '+y+'년 '+dleft+'일)'],['퇴직 전 3개월 일수',d3+'일'],['평균임금 산정 총액',fmt(wage)+'원'],['1일 평균임금',avg.toLocaleString('ko-KR',{maximumFractionDigits:2})+'원']];
+  if(work<365)out.push(['예상 퇴직금','지급 대상 아님 (재직 1년 미만)','total']);
+  else out.push(['예상 퇴직금 (세전)',fmt(sev)+'원','total']);
+  rows('sevTbl',out);
+}
+['sIn','sOut','sPay','sBonus','sLeave'].forEach(i=>$(i).addEventListener('input',calcSev));$('sOut').value=iso(today);calcSev();
+
+/* 6. 연차 */
+$('lBase').value=iso(today);
+function calcLeave(){
+  const a=toD($('lIn').value),b=toD($('lBase').value);
+  if(!a||!b||b<a){rows('leaveTbl',[['안내','입사일을 입력하세요']]);return}
+  let m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());if(b.getDate()<a.getDate())m--;
+  const y=Math.floor(m/12);
+  const out=[['근속 기간',y+'년 '+(m%12)+'개월']];
+  if(y<1){out.push(['발생 연차 (월차)',Math.min(m,11)+'일','total']);out.push(['1년 되는 날',iso(new Date(a.getFullYear()+1,a.getMonth(),a.getDate()))+' 에 15일 발생'])}
+  else{const n=Math.min(15+Math.floor((y-1)/2),25);out.push(['현재 연차 (근속 '+y+'년 기준)',n+'일','total']);
+    const nx=Math.min(15+Math.floor(y/2),25);out.push(['다음 입사기념일',iso(new Date(a.getFullYear()+y+1,a.getMonth(),a.getDate()))+' 에 '+nx+'일 발생'])}
+  rows('leaveTbl',out);
+}
+['lIn','lBase'].forEach(i=>$(i).addEventListener('input',calcLeave));calcLeave();
+
+/* 7. 더치페이 */
+function calcSplit(){
+  const t=num($('pTot').value),n=Math.max(1,parseInt($('pN').value)||1),u=+$('pUnit').value;
+  if(!t){$('pRes').innerHTML='총액을 입력하세요<small>&nbsp;</small>';return}
+  const each=Math.ceil(t/n/u)*u,diff=each*n-t;
+  $('pRes').innerHTML=`1인당 ${fmt(each)}원<small>정확히 나누면 ${ (t/n).toLocaleString('ko-KR',{maximumFractionDigits:1}) }원 · 모으면 ${fmt(each*n)}원 (${fmt(diff)}원 남음)</small>`;
+}
+['pTot','pN','pUnit'].forEach(i=>$(i).addEventListener('input',calcSplit));
+
+/* 8. 할 일 */
+let todos=JSON.parse(localStorage.getItem('tool-todo')||'[]');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function drawTodo(){
+  localStorage.setItem('tool-todo',JSON.stringify(todos));
+  $('tdList').innerHTML=todos.map((t,i)=>`<li class="${t.d?'done':''}"><input type="checkbox" data-i="${i}" ${t.d?'checked':''}><span>${esc(t.t)}</span><button data-del="${i}" aria-label="삭제">삭제</button></li>`).join('')||'<li><span style="color:var(--gray-700)">등록된 할 일이 없습니다</span></li>';
+}
+function addTodo(){const v=$('tdIn').value.trim();if(!v)return;todos.push({t:v,d:false});$('tdIn').value='';drawTodo()}
+$('tdAdd').onclick=addTodo;$('tdIn').addEventListener('keydown',e=>{if(e.key==='Enter')addTodo()});
+$('tdClr').onclick=()=>{todos=todos.filter(t=>!t.d);drawTodo()};
+$('tdList').addEventListener('click',e=>{const t=e.target;if(t.dataset.i!==undefined){todos[t.dataset.i].d=t.checked;drawTodo()}if(t.dataset.del!==undefined){todos.splice(t.dataset.del,1);drawTodo()}});
+drawTodo();
+
+/* 9. 타이머 */
+let tm=null,left=0,up=false,endAt=0,startAt=0,elapsed=0;
+const mmss=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
+function resetT(){clearInterval(tm);tm=null;up=!(+$('tmMin').value>0);left=(+$('tmMin').value||0)*60;elapsed=0;$('tmView').textContent=mmss(left);document.title='생활 편의 도구'}
+function beep(){try{const c=new AudioContext();[0,0.4,0.8].forEach(t=>{const o=c.createOscillator();o.frequency.value=880;o.connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+0.25)})}catch(e){}}
+$('tmStart').onclick=()=>{if(tm)return;const s=Date.now();
+  if(up){startAt=s-elapsed*1000;tm=setInterval(()=>{elapsed=(Date.now()-startAt)/1000;$('tmView').textContent=mmss(elapsed)},250)}
+  else{if(left<=0)resetT();endAt=s+left*1000;tm=setInterval(()=>{left=(endAt-Date.now())/1000;$('tmView').textContent=mmss(left);document.title='남은 시간 '+mmss(left);
+    if(left<=0){clearInterval(tm);tm=null;left=0;$('tmView').textContent='종료';document.title='타이머 종료';beep()}},250)}};
+$('tmPause').onclick=()=>{clearInterval(tm);tm=null};
+$('tmReset').onclick=resetT;$('tmMin').addEventListener('input',resetT);resetT();
+</script>
+</body>
+</html>
